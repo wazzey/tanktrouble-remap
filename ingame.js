@@ -271,6 +271,7 @@ const applyOptionState = () => {
     const otherOnCustom = scheme === "custom" && isTakenByOther(setOption);
     customOption.classList.toggle("disabled", otherOnCustom || (isTakenByOther(setOptions.arrows) && isTakenByOther(setOptions.wasd)));
 };
+
 const applyNote = (element, text, style) => {
     const note = document.createElement("div");
     note.className = "tanktrouble-remap-note";

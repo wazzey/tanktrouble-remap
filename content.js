@@ -19,9 +19,21 @@
     let bindings = {};
     let scheme = "arrows";
     let customSet = "arrows";
+    // Game keys still down, by the key you pressed, so each gets its release even if you let go in the chat or elsewhere
+    const heldTargets = new Map();
 
     const applyRemap = (event) => {
-        if (!event.isTrusted || !(event.target instanceof Element) || isTyping(event.target) || isRebinding(event)) {
+        if (!event.isTrusted || !(event.target instanceof Element)) {
+            return;
+        }
+        if (event.type === "keyup" && heldTargets.has(event.code)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            applyGameKey("keyup", heldTargets.get(event.code), false, event.target);
+            heldTargets.delete(event.code);
+            return;
+        }
+        if (isTyping(event.target) || isRebinding(event)) {
             return;
         }
         const target = getTarget(event.code);
@@ -36,18 +48,32 @@
 
         event.preventDefault();
         event.stopImmediatePropagation();
+        if (event.type === "keydown") {
+            heldTargets.set(event.code, target);
+        }
+        applyGameKey(event.type, target, event.repeat, event.target);
+    };
 
-        const remapped = new KeyboardEvent(event.type, {
+    const applyGameKey = (type, target, repeat, element) => {
+        const remapped = new KeyboardEvent(type, {
             key: target.key,
             code: target.code,
-            repeat: event.repeat,
+            repeat: repeat,
             bubbles: true,
             cancelable: true
         });
         // The game reads the legacy keyCode/which, which the constructor cannot set
         Object.defineProperty(remapped, "keyCode", { get: () => target.keyCode });
         Object.defineProperty(remapped, "which", { get: () => target.keyCode });
-        event.target.dispatchEvent(remapped);
+        element.dispatchEvent(remapped);
+    };
+
+    // Leaving the tab while holding a key sends no release, so the game gets them here
+    const applyReleaseAll = () => {
+        for (const target of heldTargets.values()) {
+            applyGameKey("keyup", target, false, document.body);
+        }
+        heldTargets.clear();
     };
 
     const isTyping = (element) => {
@@ -97,6 +123,7 @@
             // not the extension's own message
         }
     });
+    window.addEventListener("blur", applyReleaseAll);
     window.addEventListener("keydown", applyRemap, true);
     window.addEventListener("keyup", applyRemap, true);
 })();
