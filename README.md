@@ -2,6 +2,8 @@
 
 Play TankTrouble with your own keys instead of Arrows + Space, WASD + Q or the mouse. A browser extension for Chrome and Brave.
 
+It's a separate extension, not part of [TankTrouble Color Lab](https://github.com/wazzey/tanktrouble-color-lab), so you don't need Color Lab to use it. If enough players would like it built into Color Lab, it can be added later.
+
 It adds a **Custom keys** choice next to the game's own controls, on the "Select your controls" screen when you log in and in the Change controls box on your tank. The picture shows your keys, sized like the keys on a real keyboard, labelled as on your own keyboard's layout, with numpad keys marked "num" (or "N", as in N8, on the small pictures).
 
 <p align="center">
