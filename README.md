@@ -17,7 +17,7 @@ It adds a **Custom keys** choice next to the game's own controls, on the "Select
 
 1. [Download the zip](https://github.com/wazzey/tanktrouble-remap/archive/refs/heads/main.zip) and unzip it.
 2. Open `chrome://extensions` (or `brave://extensions`) and turn on Developer mode.
-3. Click **Load unpacked** and choose the unzipped folder.
+3. Click **Load unpacked** and choose the `tanktrouble-remap-main` folder with `manifest.json` inside it. Windows may put it inside another folder of the same name.
 4. Refresh TankTrouble.
 
 To update, download it again from the same link, copy the new files over the ones in your old folder and press the reload button on the extensions page. A different folder counts as a new extension, so your keys would go back to the defaults.
