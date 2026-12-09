@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <title>TankTrouble Remap</title>
+    <style>
+        body {
+            width: 250px;
+            margin: 0;
+            padding: 12px 14px 14px;
+            font: bold 13px Arial, sans-serif;
+            background: #eaf3f9;
+            color: rgb(66, 93, 106);
+        }
+        h1 {
+            margin: 0 0 2px;
+            font-size: 17px;
+            text-align: center;
+        }
+        p {
+            min-height: 30px;
+            margin: 0 0 10px;
+            font-size: 11px;
+            font-weight: normal;
+            text-align: center;
+        }
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        button {
+            min-width: 110px;
+            padding: 5px 10px;
+            border: 1px solid #2f4552;
+            border-radius: 4px;
+            background: linear-gradient(#6d8896, #45606e);
+            color: #fff;
+            font: inherit;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+        }
+        button:hover {
+            background: linear-gradient(#7d98a6, #52707e);
+        }
+        button:active {
+            background: linear-gradient(#45606e, #6d8896);
+        }
+        button.capturing {
+            background: linear-gradient(#f2c14e, #d99a12);
+            border-color: #a8740a;
+        }
+        #reset {
+            width: 100%;
+            margin-top: 6px;
+            border-color: #8e1c1a;
+            background: linear-gradient(#ef5350, #c62828);
+        }
+        #reset:hover {
+            background: linear-gradient(#f26b68, #d43431);
+        }
+        .note {
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: normal;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Custom keys</h1>
+    <p id="message">Click a key, then press the new one. Esc cancels.</p>
+    <div id="bindings"></div>
+    <button id="reset">Reset</button>
+    <div class="note">Pick Custom keys in the game's controls box. Right-click it there for more options.</div>
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

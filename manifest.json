@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "TankTrouble Remap",
+    "version": "1.4",
+    "description": "Remaps keys on TankTrouble only, ignoring keys typed into text fields",
+    "permissions": ["storage"],
+    "action": {
+        "default_title": "TankTrouble Remap",
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://tanktrouble.com/*", "*://*.tanktrouble.com/*"],
+            "js": ["defaults.js", "bridge.js", "ingame.js"],
+            "run_at": "document_start"
+        },
+        {
+            "matches": ["*://tanktrouble.com/*", "*://*.tanktrouble.com/*"],
+            "js": ["content.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        }
+    ]
+}
