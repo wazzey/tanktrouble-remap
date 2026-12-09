@@ -2,7 +2,12 @@
 
 Play TankTrouble with your own keys instead of Arrows + Space, WASD + Q or the mouse. A browser extension for Chrome and Brave.
 
-It adds a **Custom keys** choice next to the game's own controls, on the "Select your controls" screen when you log in and in the Change controls box on your tank. The picture shows your keys, sized like the keys on a real keyboard, labelled as on your own keyboard's layout, with numpad keys marked "num".
+It adds a **Custom keys** choice next to the game's own controls, on the "Select your controls" screen when you log in and in the Change controls box on your tank. The picture shows your keys, sized like the keys on a real keyboard, labelled as on your own keyboard's layout, with numpad keys marked "num" (or "N", as in N8, on the small pictures).
+
+<p align="center">
+  <img src="images/controls.png" alt="Custom keys in the game's controls box" height="300">
+  <img src="images/panel.png" alt="The Custom keys panel" height="300">
+</p>
 
 **[⬇ Download TankTrouble Remap](https://github.com/wazzey/tanktrouble-remap/archive/refs/heads/main.zip)** (a zip of the latest version; install steps below)
 
@@ -21,6 +26,8 @@ To update, download it again from the same link, copy the new files over the one
 - **Right-click** Custom keys, or the controls button on your tank, to change them. Click an action, press the new key, then click Done or press Esc.
 - **Plays on** in the panel picks the game set Custom keys runs on underneath, Arrows + Space or WASD + Q. If another player on the same computer already has that set when you pick Custom keys, the other one is used. Only one player at a time can be on Custom keys.
 - The extension's toolbar popup changes the same keys, so you can set them up before a game.
+
+<p align="center"><img src="images/popup.png" alt="The toolbar popup" width="278"></p>
 
 The default keys are Numpad 8, 5, 4 and 6 to move and X to fire.
 
